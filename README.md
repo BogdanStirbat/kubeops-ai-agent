@@ -4,6 +4,22 @@ Kubernetes Operations & Incident Response Agent.
 
 This project is intended to be a cloud-native AI system that investigates Kubernetes incidents, correlates operational evidence, identifies probable root causes, recommends remediation and eventually executes approved infrastructure changes.
 
+
+## Project structure
+
+```
+kubeops-ai-agent/
+├── kubeops-incident-lab/
+│   ├── sample-orders-app/
+│   ├── README.md
+├── README.md
+```
+
+### kubeops-incident-lab
+The kubeops-incident-lab contains the `sample-orders-app`, a sample distributed Spring Boot app used for testing the KubeOps AI Agent.
+The `sample-orders-app` is deployed on Kubernetes. Several scripts trigger pre-defined incident scenario, and KubeOps AI Agent will investigate the failures.
+
+
 ## Disclaimer
 
 KubeOps AI Agent is an independent, non-commercial personal engineering project undertaken for learning, experimentation, and professional development in AI Engineering, AI Platform Engineering, distributed systems, platform engineering and cloud-native technologies.
