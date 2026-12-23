@@ -10,14 +10,14 @@ This project is intended to be a cloud-native AI system that investigates Kubern
 ```
 kubeops-ai-agent/
 ├── kubeops-incident-lab/
-│   ├── sample-orders-app/
+│   ├── sample-shop-app/
 │   ├── README.md
 ├── README.md
 ```
 
 ### kubeops-incident-lab
-The kubeops-incident-lab contains the `sample-orders-app`, a sample distributed Spring Boot app used for testing the KubeOps AI Agent.
-The `sample-orders-app` is deployed on Kubernetes. Several scripts trigger pre-defined incident scenario, and KubeOps AI Agent will investigate the failures.
+The kubeops-incident-lab contains the `sample-shop-app`, a sample distributed Spring Boot app used for testing the KubeOps AI Agent.
+The `sample-shop-app` is deployed on Kubernetes. Several scripts trigger pre-defined incident scenario, and KubeOps AI Agent will investigate the failures.
 
 
 ## Disclaimer
