@@ -9,11 +9,19 @@ This project is intended to be a cloud-native AI system that investigates Kubern
 
 ```
 kubeops-ai-agent/
+├── adr/
 ├── kubeops-incident-lab/
 │   ├── sample-shop-app/
 │   ├── README.md
 ├── README.md
 ```
+
+### adr
+Architecturally significant decisions are documented as Architecture Decision Records (ADRs).
+
+Each ADR captures the context, considered alternatives, decision rationale, consequences, and validation criteria.
+
+See [Architecture Decision Records](adr/README.md) for the complete decision history.
 
 ### kubeops-incident-lab
 The kubeops-incident-lab contains the `sample-shop-app`, a sample distributed Spring Boot app used for testing the KubeOps AI Agent.
