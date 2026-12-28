@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: shop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+        metrics: spring
+    spec:
+      nodeSelector:
+        lab-role: application
+      automountServiceAccountToken: false
+      containers:
+      - name: order-service
+        image: kubeops/order-service:0.1.0
+        imagePullPolicy: Never
+        ports:
+        - name: http
+          containerPort: 8080
+        env:
+        - name: DB_URL
+          value: jdbc:postgresql://postgres:5432/shop
+        - name: DB_USER
+          value: shop
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-auth
+              key: password
+        - name: DB_POOL_SIZE
+          value: '8'
+        - name: OTLP_ENDPOINT
+          value: http://jaeger.observability:4318/v1/traces
+        - name: JAVA_TOOL_OPTIONS
+          value: -Xms64m -Xmx128m -XX:MaxDirectMemorySize=1g -XX:ActiveProcessorCount=2
+        - name: INVENTORY_URL
+          value: http://inventory-service:8080
+        - name: PAYMENT_URL
+          value: http://payment-service:8080
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 384Mi
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          periodSeconds: 2
+          timeoutSeconds: 2
+          failureThreshold: 60
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 3
+  progressDeadlineSeconds: 150
+  strategy:
+    type: Recreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+  namespace: shop
+spec:
+  selector:
+    app: order-service
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080

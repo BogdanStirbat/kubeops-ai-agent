@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load-generator
+  namespace: shop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: load-generator
+  template:
+    metadata:
+      labels:
+        app: load-generator
+    spec:
+      nodeSelector:
+        lab-role: application
+      automountServiceAccountToken: false
+      containers:
+      - name: load-generator
+        image: python:3.12-alpine
+        command:
+        - python
+        - -u
+        - /lab/load.py
+        resources:
+          requests:
+            cpu: 25m
+            memory: 32Mi
+          limits:
+            cpu: 300m
+            memory: 96Mi
+        volumeMounts:
+        - name: script
+          mountPath: /lab
+          readOnly: true
+      volumes:
+      - name: script
+        configMap:
+          name: load-generator
