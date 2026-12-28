@@ -15,6 +15,7 @@ Decisions should support these objectives, with particular attention to reproduc
 | --- | --- | --- |
 | [0001](0001-use-kind-for-local-kubernetes.md) | Use kind for the local Kubernetes incident laboratory | Accepted |
 | [0002](0002-use-distributed-spring-boot-application-as-incident-test-fixture.md) | Use a distributed Spring Boot application as the incident test fixture | Accepted |
+| [0003](0003-adopt-supported-and-version-aligned-kubernetes-releases.md) | Adopt supported and version-aligned Kubernetes releases for local development and testing | Accepted |
 
 ## When to create an ADR
 
