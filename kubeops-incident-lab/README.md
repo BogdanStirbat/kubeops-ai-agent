@@ -36,8 +36,8 @@ The shop is intentionally simplified: inventory is a read-only stock check, paym
 ## Prerequisites
 
 - Linux, macOS or WSL2 with Bash and Docker running; recommended Docker resources: 6–8 CPUs, 10–12 GiB RAM, 20 GiB disk. A three-node cluster is intentional for the isolated pressure case.
-- JDK 21, Maven 3.9+, kind 0.27+ and kubectl compatible with Kubernetes 1.32 (e.g. 1.32.x); Python 3.10+.
-- Internet access for Maven dependencies and container images. Kubernetes 1.32.2 is pinned as a known kind compatibility baseline, not a production security recommendation. Other image tags are local lab baselines, not all latest or digest-pinned.
+- JDK 21, Maven 3.9+, kind 0.33.0 and kubectl 1.36.x (CI uses 1.36.8); Python 3.10+.
+- Internet access for Maven dependencies and container images. Kubernetes 1.36.4 is pinned to the official kind 0.33.0 node image digest for reproducibility. Use a supported minor version and revisit the patch baseline regularly. Other image tags are local lab baselines, not all latest or digest-pinned.
 - Optional static validation and node pressure: `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt`.
 
 ## Quick start
