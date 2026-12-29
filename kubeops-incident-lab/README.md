@@ -135,7 +135,7 @@ Future approved remediation is a separate identity and API: typed changes, targe
 
 ```bash
 python3 scripts/validate.py
-mvn verify
+mvn -f sample-shop-app/pom.xml verify
 ./scripts/telemetry-smoke.sh
 ./scripts/down.sh --yes
 ```
