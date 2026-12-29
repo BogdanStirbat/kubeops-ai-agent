@@ -1,0 +1,70 @@
+groups:
+  - name: kubeops-lab
+    rules:
+      - alert: OrderHighErrorRate
+        expr: |-
+          sum(
+            rate(http_server_requests_seconds_count{
+              app="order-service",
+              uri="/orders",
+              status=~"5.."
+            }[1m])
+          ) / clamp_min(
+            sum(
+              rate(http_server_requests_seconds_count{
+                app="order-service",
+                uri="/orders"
+              }[1m])
+            ),
+            0.001
+          ) > 0.10
+        for: 30s
+        labels:
+          severity: warning
+          namespace: shop
+          app: order-service
+        annotations:
+          summary: "Order API 5xx ratio exceeds 10%"
+
+      - alert: OrderHighP99
+        expr: |-
+          histogram_quantile(
+            0.99,
+            sum by (le) (
+              rate(http_server_requests_seconds_bucket{
+                app="order-service",
+                uri="/orders"
+              }[1m])
+            )
+          ) > 0.8
+        for: 30s
+        labels:
+          severity: warning
+          namespace: shop
+          app: order-service
+        annotations:
+          summary: "Order API p99 above 800ms"
+
+      - alert: PodRestarting
+        expr: |-
+          increase(kube_pod_container_status_restarts_total{
+            namespace="shop"
+          }[2m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "Container restart detected"
+
+      - alert: PaymentPoolTimeouts
+        expr: |-
+          sum(
+            increase(hikaricp_connections_timeout_total{
+              app="payment-service"
+            }[1m])
+          ) > 0
+        labels:
+          severity: warning
+          namespace: shop
+          app: payment-service
+        annotations:
+          summary: "Payment JDBC pool acquisition timeouts"
