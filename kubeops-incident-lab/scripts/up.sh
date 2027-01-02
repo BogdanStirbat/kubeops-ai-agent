@@ -70,4 +70,5 @@ k -n shop create configmap load-generator \
 k apply -f "$ROOT/k8s-manifests/shop/load-generator.yaml"
 k -n shop rollout status deployment/load-generator --timeout=180s
 
+"$ROOT/scripts/smoke.sh"
 
